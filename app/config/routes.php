@@ -1,14 +1,11 @@
 <?php
-Flight::route('/', function () {
-    Flight::render('partials/header', [], 'header');
+function page($vue, $donnees = [], $titre = 'Accueil') {
+    Flight::render('partials/header', ['categories' => liste_categories()], 'header');
     Flight::render('partials/footer', [], 'footer');
-    Flight::render('home', [], 'contenu');
-    Flight::render('layout', ['titre' => 'Accueil']);
-});
+    Flight::render($vue, $donnees, 'contenu');
+    Flight::render('layout', ['titre' => $titre]);
+}
 
-Flight::route('/produits', function () {
-    Flight::render('partials/header', [], 'header');
-    Flight::render('partials/footer', [], 'footer');
-    Flight::render('products', ['produits' => []], 'contenu');
-    Flight::render('layout', ['titre' => 'Produits']);
+Flight::route('/', function () {
+    page('home', [], 'Accueil');
 });
